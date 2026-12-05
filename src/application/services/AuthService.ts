@@ -5,7 +5,7 @@ import { AccessTokenPayload } from "@application/services/dtos/outputs/AccessTok
 import { UserDto } from "@application/services/dtos/outputs/UserDto";
 import { getJwtSecret } from "@application/services/jwtSecret";
 import { User } from "@domain/User";
-import { sign } from "hono/jwt";
+import { sign, verify } from "hono/jwt";
 import { Repository } from "typeorm";
 
 const ACCESS_TOKEN_DURATION_IN_SECONDS = 15*60;
@@ -58,5 +58,14 @@ export class AuthService {
             throw new UnauthorizedError("Invalid email or password");
         }
         return this.signAccessToken(existing);
+    }
+
+    async verifyAccessToken(accessToken: string): Promise<AccessTokenPayload> {
+        try {
+            const payload = await verify(accessToken, getJwtSecret(), JWT_ALGORITHM);
+            return payload as AccessTokenPayload;
+        } catch {
+            throw new UnauthorizedError("Invalid or expired token")
+        }
     }
 }
