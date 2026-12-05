@@ -1,8 +1,15 @@
 import { ConflictError } from "@application/errors/ConflictError";
-import { RegisterInput } from "@application/services/dtos/inputs/AuthInput";
+import { UnauthorizedError } from "@application/errors/UnauthorizedError";
+import { LoginInput, RegisterInput } from "@application/services/dtos/inputs/AuthInput";
+import { AccessTokenPayload } from "@application/services/dtos/outputs/AccessTokenPayload";
 import { UserDto } from "@application/services/dtos/outputs/UserDto";
+import { getJwtSecret } from "@application/services/jwtSecret";
 import { User } from "@domain/User";
+import { sign } from "hono/jwt";
 import { Repository } from "typeorm";
+
+const ACCESS_TOKEN_DURATION_IN_SECONDS = 15*60;
+const JWT_ALGORITHM = "HS256";
 
 export class AuthService {
     private readonly userRepo: Repository<User>;
@@ -28,5 +35,28 @@ export class AuthService {
         ));
 
         return new UserDto(user);
+    }
+
+    private signAccessToken(user: User): Promise<string> {
+        const now: number = Math.floor(Date.now() / 1000);
+        const payload: AccessTokenPayload = {
+            sub: user.id,
+            role: user.role,
+        };
+
+        return sign(
+            {...payload, iat: now, exp: now + ACCESS_TOKEN_DURATION_IN_SECONDS},
+            getJwtSecret(),
+            JWT_ALGORITHM,
+        );
+    }
+
+    async login(input: LoginInput): Promise<string> {
+        const existing: User | null = await this.userRepo.findOneBy({email: input.email});
+
+        if (!existing || !(await existing.verifyPassword(input.password))) {
+            throw new UnauthorizedError("Invalid email or password");
+        }
+        return this.signAccessToken(existing);
     }
 }
