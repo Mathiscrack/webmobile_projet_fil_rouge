@@ -1,6 +1,7 @@
 import { ConflictError } from "@application/errors/ConflictError";
 import { AuthService } from "@application/services/AuthService";
 import { RegisterInput } from "@application/services/dtos/inputs/AuthInput";
+import { UserDto } from "@application/services/dtos/outputs/UserDto";
 import { successResponse } from "@presentation/http/response";
 import { registerSchema } from "@presentation/http/schemas/registerSchema";
 import { validate } from "@presentation/http/validate";
@@ -19,7 +20,7 @@ export class RegisterController {
         try {body = await c.req.json();} catch {body = undefined;}
         try {
             const input: RegisterInput = validate(registerSchema, body);
-            const user = await this.authService.register(input);
+            const user: UserDto = await this.authService.register(input);
             const response = successResponse(user, "User registered");
 
             return c.json(response, 201);

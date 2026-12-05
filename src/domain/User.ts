@@ -30,7 +30,7 @@ export class User {
         return user;
     }
 
-    verifypassword(plainPassword: string): Promise<boolean> {
+    verifyPassword(plainPassword: string): Promise<boolean> {
         return Bun.password.verify(plainPassword, this.passwordHash);
     }
 }
