@@ -25,7 +25,7 @@ export class GetCategoryByIdController {
             if (error instanceof NotFoundError) {
                 throw new HTTPException(404, {message: error.message});
             }
-            throw error
+            throw error;
         }
     }
 }
