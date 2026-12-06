@@ -65,10 +65,10 @@ Ces éléments techniques sont déjà en place : vous les utilisez sans les ré�
 
 | Couche | Dossier | Rôle |
 | --- | --- | --- |
-| Domaine | | |
-| Application | | |
-| Persistance | | |
-| Présentation | | |
+| Domaine | `src/domain/http/` | Définit les entités et leurs règles propres |
+| Application | `src/application/` | Contient la logique des cas d'utilisation indépendamment de HTTP |
+| Persistance | `src/persistence/mariadb/` | Gère l'accès à la base de données |
+| Présentation | `src/presentation/`| Traite les requêtes HTTP et les réponses renvoyées par l'API |
 
 ## Conventions
 
@@ -95,9 +95,9 @@ Ces éléments techniques sont déjà en place : vous les utilisez sans les ré�
 
 ## Tableau de bord
 
-- TD réalisés : À compléter.
-- Fonctionnalités manquantes ou non fonctionnelles : À compléter.
-- Difficultés rencontrées : À compléter.
+- TD réalisés : TD1, TD2.
+- Fonctionnalités manquantes ou non fonctionnelles : celles du TD3.
+- Difficultés rencontrées : Aucune.
 
 ## Comptes de test
 
@@ -109,4 +109,12 @@ Ces éléments techniques sont déjà en place : vous les utilisez sans les ré�
 
 ## Usage de l'IA générative
 
-Usages ayant influencé la réalisation, propositions retenues et vérifications effectuées : à compléter.
+L'IA a été utilisé en tant qu'outil pédagogique (pour comprendre des notions clés ou prendre en main des outils comme Bruno), pour débogger et aussi pour prévenir de potentiels bugs (vérification de la bonne syntaxe et logique du code).
+
+Le code du projet a donc bien été produit par moi. Il contient à certains endroits de la syntaxe proposée par une IA, que j'ai pris le temps de comprendre et d'intégrer.
+
+## TD2 - Section 8
+
+1. Deux messages différents (un pour le mot de passe et un pour l'email) lors du login permettraient à un attaquant de savoir si un email possède un compte, et donc de dresser une liste de comptes valides à cibler. Un message unique ne révèle rien sur la cause de l'échec.
+2. L'URL et le corps sont contrôlés par le client. Il pourrait donc y mettre l'identifiant d'un autre utilisateur pour accéder à ses données. L'identifiant du token est signé par le serveur, donc le client ne peut pas le falsifier.
+3. Le contenu est seulement encodé, mais il est protégé par une signature calculée avec un secret que seul le serveur connaît. Toute modification du payload invalide la signature, et `verify` rejette le token avec une erreur 401.
