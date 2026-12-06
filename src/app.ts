@@ -9,6 +9,7 @@ import { homeRoutes } from "@presentation/http/routes/homeRoutes";
 import { healthRoutes } from "@presentation/http/routes/healthRoutes";
 import { categoryRoutes } from "@presentation/http/routes/categoryRoutes";
 import { authRoutes } from "@presentation/http/routes/authRoutes";
+import { meRoutes } from "@presentation/http/routes/meRoutes";
 
 const DEFAULT_UPLOAD_DIR = "/app/uploads";
 
@@ -30,7 +31,8 @@ export function createApp() {
   app.route("/", homeRoutes);
   app.route("/health", healthRoutes);
   app.route("/categories", categoryRoutes);
-  app.route("/auth", authRoutes)
+  app.route("/auth", authRoutes);
+  app.route("/me", meRoutes);
 
   app.notFound((c) => c.json(errorResponse("Route not found"), 404));
 

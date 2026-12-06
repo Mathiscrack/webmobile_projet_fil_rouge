@@ -1,4 +1,5 @@
 import { ConflictError } from "@application/errors/ConflictError";
+import { NotFoundError } from "@application/errors/NotFoundError";
 import { UnauthorizedError } from "@application/errors/UnauthorizedError";
 import { LoginInput, RegisterInput } from "@application/services/dtos/inputs/AuthInput";
 import { AccessTokenPayload } from "@application/services/dtos/outputs/AccessTokenPayload";
@@ -67,5 +68,15 @@ export class AuthService {
         } catch {
             throw new UnauthorizedError("Invalid or expired token")
         }
+    }
+
+    async getCurrentUser(userId: string): Promise<UserDto> {
+        const existing: User | null = await this.userRepo.findOneBy({id: userId});
+
+        if (!existing) {
+            throw new NotFoundError("User not found");
+        }
+
+        return new UserDto(existing);
     }
 }
