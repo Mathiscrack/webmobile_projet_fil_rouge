@@ -95,8 +95,8 @@ Ces éléments techniques sont déjà en place : vous les utilisez sans les ré�
 
 ## Tableau de bord
 
-- TD réalisés : TD1, TD2.
-- Fonctionnalités manquantes ou non fonctionnelles : celles du TD3.
+- TD réalisés : TD1, TD2 et TD3 (en partie).
+- Fonctionnalités manquantes ou non fonctionnelles : section 3 du TD3.
 - Difficultés rencontrées : Aucune.
 
 ## Comptes de test
@@ -105,7 +105,7 @@ Ces éléments techniques sont déjà en place : vous les utilisez sans les ré�
 
 ## Choix de conception
 
-À compléter (en cas d'écart avec les consignes).
+Toute l'implémentation correspond à celle demandée en TD.
 
 ## Usage de l'IA générative
 
@@ -118,3 +118,7 @@ Le code du projet a donc bien été produit par moi. Il contient à certains end
 1. Deux messages différents (un pour le mot de passe et un pour l'email) lors du login permettraient à un attaquant de savoir si un email possède un compte, et donc de dresser une liste de comptes valides à cibler. Un message unique ne révèle rien sur la cause de l'échec.
 2. L'URL et le corps sont contrôlés par le client. Il pourrait donc y mettre l'identifiant d'un autre utilisateur pour accéder à ses données. L'identifiant du token est signé par le serveur, donc le client ne peut pas le falsifier.
 3. Le contenu est seulement encodé, mais il est protégé par une signature calculée avec un secret que seul le serveur connaît. Toute modification du payload invalide la signature, et `verify` rejette le token avec une erreur 401.
+
+## TD3 - Section 5
+
+1. `PlaceDto` utilise `PlaceAuthorDto` au lieu de `UserDto` car ce dernier contient des informations non-pertinentes dans le cadre du DTO d'une place tels que l'email de l'auteur ou son rôle. On crée donc un nouveau DTO plus léger.
